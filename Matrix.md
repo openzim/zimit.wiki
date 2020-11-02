@@ -1,6 +1,5 @@
 | Status | Online | Preview | Recipe | ZIM Size | Issues |
 | -- | -- | -- | -- | -- | -- |
-| Tested ✅ | [isago.ml](https://isago.ml/) | [i sago](https://tukasu.ml/isago.ml_fr_all_2020-10) | [isago.ml](https://farm.openzim.org/recipes/isago.ml) | [394k](https://mirror.download.kiwix.org/zim/.hidden/dev/isago.ml_fr_all_2020-10.zim)  | - |
 | To Test | [lesfondamentaux](https://lesfondamentaux.reseau-canope.fr/accueil.html) | [fondamentaux](https://tukasu.ml/les-fondamentaux_fr_all) | [lesfondamentaux](https://farm.openzim.org/recipes/lesfondamentaux) | [8.6GB](https://mirror.download.kiwix.org/zim/.hidden/dev/les-fondamentaux_fr_all.zim) | ? |
 | To Test | [bouquineux](http://www.bouquineux.com/) | [bouquineux](https://tukasu.ml/bouquineux.com_fr_all_2020-10) | [bouquineux](https://farm.openzim.org/recipes/bouquineux) | [5.55GB](https://mirror.download.kiwix.org/zim/.hidden/dev/bouquineux.com_fr_all_2020-10.zim) | ? |
 | Not ready 🔴 | [manioc.org](http://www.manioc.org/) | [manioc](https://tukasu.ml/manioc.org_fr_all_2020-10) | [manioc.org](https://farm.openzim.org/recipes/manioc.org) | [288MB](https://mirror.download.kiwix.org/zim/.hidden/dev/manioc.org_fr_all_2020-10.zim) | excludes [#33](../issues/33), dup-urls [#37](../issues/37) |
