@@ -55,9 +55,9 @@ Every time the crawler finds a new page URL (not assets, see below for details) 
     - if no, the page is added to the processing queue
     - if yes, the page is not considered for later exploration
 
-### The `--scope`
+### The `--scopeType`
 
-The scope is a simplification to avoid writing regular expression for situation regularly encountered. It is in fact transformed into an `include` regular expression by the crawler.
+The scope is a simplification to avoid writing regular expression for situation regularly encountered. It is in fact transformed into an `--include` regular expression by the crawler.
 
 ### The default
 
