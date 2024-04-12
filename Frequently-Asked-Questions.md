@@ -31,6 +31,28 @@ Two things are essential for proper Zimit operation:
 
 The exploration criteria is very important since it indicates to the scraper which pages must be explored, and where to stop.
 
+There are mostly three solutions to configure the exploration criteria:
+- the `include` and `exclude` regular expressions
+- the `scope` value
+- rely on default settings
+
+### The `include` and `exclude` regular expressions
+
+These regular expressions are what the crawler really uses to decide which pages must be explored. 
+
+While very powerful and very close to the program, they also need quite a lot of technical abilities to be configured. 
+
+Should you need to learn a bit (or a lot) about regular expressions, you can for instance have a look at https://www.freecodecamp.org/news/practical-regex-guide-with-real-life-examples/.
+
+The crawler is capable to use a list of regular expression, but for now Zimit supports only one value for include and one value for exclude.
+
+Every time the crawler finds a new page URL (not assets, see below for details) to explore, it checks:
+- is the URL matching at least one `include` regular expression?
+  - if no, the page is not considered for later exploration
+  - if yes, is the URL matching at least one `exclude` regular expression?
+    - if no, the page is added to the processing queue
+    - if yes, the page is not considered for later exploration
+
 ## I have many assets hosted in external websites, must I adapt the exploration criteria?
 
 You probably should not adapt the exploration criteria for images and other assets hosted on external websites / domain names. Recall that the exploration criteria only specify which links / pages have to be explored. Once a page is explored, every assets needed for its display are automatically loaded, no matter where they are located on the Internet.
