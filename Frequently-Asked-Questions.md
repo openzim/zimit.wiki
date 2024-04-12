@@ -1,1 +1,40 @@
-ToDo
+## How does Zimit work?
+
+At its heart, Zimit is a web scraper (or web spider). It starts a real browser and explores a website mostly like a user would do.
+
+The only difference is that it is done in a way more systematic way, with what is called a crawler (for the curious minds, the crawler used by Zimit is developed by Webrecorder team and named Browsertrix Crawler).
+
+The crawler is based on a processing queue of URLs that will be crawled. The crawler starts with one URL (page) in the queue, named the **seed page**. The crawler normally stops when the processing queue is empty.
+
+For every page the crawler:
+- loads the page in browser
+- capture all resources fetched when loading the page
+  - HTML, CSS and JS code, but also all assets like images and fonts)
+  - these resources are saved in a set of WARC files, which is a standard archive for web content: https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/
+  - search for links to other pages present on this page
+  - add every **new** links (i.e. not already processed) and matching user **exploration criteria** to the processing queue
+
+The process hence repeats over and over until all pages have been explored and all content is saved to WARC files.
+
+Once the crawler completes, Zimit starts a conversion from WARC files to a ZIM archive. This is done with a tool developed by openZIM, named warc2zim. Aside many subtle technological complexities, this conversion is mostly simply a file format conversion.
+
+## What is important to configure in Zimit?
+
+Two things are essential for proper Zimit operation:
+- the seed URL, i.e. where you want to start the website exploration
+  - this is obviously mandatory, otherwise Zimit won't know what you want to archive
+  - this which will be the homepage of your ZIM
+- the exploration criteria
+  - while important, a default value is proposed, so it is not mandatory but you will frequently have to customize it
+
+## How do I specify the exploration criteria?
+
+The exploration criteria is very important since it indicates to the scraper which pages must be explored, and where to stop.
+
+## I have many assets hosted in external websites, must I adapt the exploration criteria?
+
+You probably should not adapt the exploration criteria for images and other assets hosted on external websites / domain names. Recall that the exploration criteria only specify which links / pages have to be explored. Once a page is explored, every assets needed for its display are automatically loaded, no matter where they are located on the Internet.
+
+The only exception is assets which are not displayed (and hence loaded) on the page, but only linked to. For instance links to PDF are usually not considered as a page resource and hence not loaded, you have to configure the crawler to explore them one by one.
+
+For the technical minds, a basic rule (a bit simplified, but mostly correct) is that every assets located in a `src` attribute will be automatically fetched while assets located in a `href` attribute have to be explored and hence added to the exploration criteria.
