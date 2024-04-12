@@ -32,13 +32,13 @@ Two things are essential for proper Zimit operation:
 The exploration criteria is very important since it indicates to the scraper which pages must be explored, and where to stop.
 
 There are mostly three solutions to configure the exploration criteria:
-- the `include` and `exclude` regular expressions
-- the `scopeType` value
+- the `--include` and `--exclude` regular expressions
+- the `--scopeType` value
 - rely on default settings
 
 All details are explained in Browsertrix Crawler documentation: https://crawler.docs.browsertrix.com/user-guide/crawl-scope/
 
-### The `include` and `exclude` regular expressions
+### The `--include` and `--exclude` regular expressions
 
 These regular expressions are what the crawler really uses to decide which pages must be explored. 
 
@@ -55,17 +55,17 @@ Every time the crawler finds a new page URL (not assets, see below for details) 
     - if no, the page is added to the processing queue
     - if yes, the page is not considered for later exploration
 
-### The `scope`
+### The `--scope`
 
 The scope is a simplification to avoid writing regular expression for situation regularly encountered. It is in fact transformed into an `include` regular expression by the crawler.
 
 ### The default
 
-If you do not specify any `scope`, `include` and `exclude` regular expressions, then the default is a `prefix` scope.
+If you do not specify any `--scope`, `--include` and `--exclude` regular expressions, then Zimit default is to use a `prefix` scope.
 
-### Is it possible to use a `scope` and `include` / `exclude`?
+### Is it possible to use a `--scope` and `--include` / `--exclude`?
 
-The scope is just a simplification to avoid user to have to write a regular expression. It is transformed into an `include` regular expression. In the end, the crawler uses only `include` and `exclude` regular expression. Since the crawler supports an unlimited number of `include` and `exclude` expression, it is possible to use both the `scope`, `include` and `exclude` parameters
+The scope is just a simplification to avoid user to have to write a regular expression. It is transformed into an `--include` regular expression. In the end, the crawler uses only `include` and `exclude` regular expression. Since the crawler supports an unlimited number of `--include` and `exclude` expression, it is possible to use both the `scope`, `include` and `exclude` parameters
 
 ## I have many assets hosted in external websites, must I adapt the exploration criteria?
 
