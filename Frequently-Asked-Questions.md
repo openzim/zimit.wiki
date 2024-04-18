@@ -1,42 +1,42 @@
 ## How does Zimit work?
 
-At its heart, Zimit is a web scraper (or web spider). It starts a real browser and explores a website mostly like a user would do.
+At its heart, Zimit is a web scraper (or web spider). It starts a real browser and explores a website mostly like a user would.
 
-The only difference is that it is done in a way more systematic way, with what is called a crawler (for the curious minds, the crawler used by Zimit is developed by Webrecorder team and named Browsertrix Crawler).
+The only difference is that this is done in a more systematic manner, with what is called a _crawler_ (for the curious minds, the crawler used by Zimit is developed by the [Webrecorder](https://github.com/webrecorder) team and named [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler)).
 
-The crawler is based on a processing queue of URLs that will be crawled. The crawler starts with one URL (page) in the queue, named the **seed page**. The crawler normally stops when the processing queue is empty.
+The crawler is based on a processing queue of URLs that are to be crawled. It starts with one URL (page) in the queue, named the **seed page**, and normally stops when the processing queue is empty.
 
-For every page the crawler:
-- loads the page in browser
-- capture all resources fetched when loading the page
-  - HTML, CSS and JS code, but also all assets like images and fonts)
-  - these resources are saved in a set of WARC files, which is a standard archive for web content: https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/
-  - search for links to other pages present on this page
-  - add every **new** links (i.e. not already processed) and matching user **exploration criteria** to the processing queue
+For every page, the crawler will:
+- load the page in its browser;
+- capture all resources fetched when loading the page, _i.e._
+  - HTML, CSS and JS code, but also all assets like images and fonts;
+  - these resources are then saved in a set of WARC files, which is a standard archive for web content (see https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/)
+  - search for links to other pages;
+  - add every link that is both **new** (i.e. not already processed) and matching user exploration criteria to the processing queue.
 
-The process hence repeats over and over until all pages have been explored and all content is saved to WARC files.
+The process repeats over and over until all pages have been explored and all content has been saved to WARC files.
 
-Once the crawler completes, Zimit starts a conversion from WARC files to a ZIM archive. This is done with a tool developed by openZIM, named warc2zim. Aside many subtle technological complexities, this conversion is mostly simply a file format conversion.
+Once the crawler completes its run, Zimit starts a conversion from its collection of WARC files to a single ZIM archive. This is done with a tool developed by openZIM named warc2zim. If you ignore all the subtleties this step really is a file format conversion.
 
 ## What is important to configure in Zimit?
 
 Two things are essential for proper Zimit operation:
-- the seed URL, i.e. where you want to start the website exploration
-  - this is obviously mandatory, otherwise Zimit won't know what you want to archive
-  - this which will be the homepage of your ZIM
-- the exploration criteria
-  - while important, a default value is proposed, so it is not mandatory but you will frequently have to customize it
+1. the seed URL, i.e. where you want to start the website exploration
+  - this is obviously mandatory, otherwise Zimit won't know what you want to archive;
+  - this will be the homepage of your ZIM;
+2. the exploration criteria
+  - while important, a default value is proposed, so it is not mandatory but you will frequently have to customize it.
 
 ## How do I specify the exploration criteria?
 
-The exploration criteria is very important since it indicates to the scraper which pages must be explored, and where to stop.
+The exploration criteria is very important since it tells the scraper which pages must be explored, and where to stop.
 
 There are mostly three solutions to configure the exploration criteria:
-- the `--include` and `--exclude` regular expressions
-- the `--scopeType` value
-- rely on default settings
+1. the `--include` and `--exclude` regular expressions;
+2. the `--scopeType` value;
+3. rely on default settings.
 
-All details are explained in Browsertrix Crawler documentation: https://crawler.docs.browsertrix.com/user-guide/crawl-scope/
+All details are explained in the [Browsertrix Crawler documentation](https://crawler.docs.browsertrix.com/user-guide/crawl-scope/)
 
 ### The `--include` and `--exclude` regular expressions
 
