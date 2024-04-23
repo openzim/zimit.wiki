@@ -27,7 +27,7 @@ Two things are essential for proper Zimit operation:
 2. the exploration criteria
   - while important, a default value is proposed, so it is not mandatory but you will frequently have to customize it.
 
-## How do I specify the exploration criteria?
+## How do I set exploration criteria?
 
 The exploration criteria is very important since it tells the scraper which pages must be explored, and where to stop.
 
