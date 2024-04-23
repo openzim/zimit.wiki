@@ -40,37 +40,35 @@ All details are explained in the [Browsertrix Crawler documentation](https://cra
 
 ### The `--include` and `--exclude` regular expressions
 
-These regular expressions are what the crawler really uses to decide which pages must be explored. 
+These regular expressions are what the crawler really uses to decide which pages are to be crawled. 
 
-While very powerful and very close to the program, they also need quite a lot of technical abilities to be configured. 
+While very powerful, configuring them properly requires a certain amount of skill (to learn a bit (or a lot) about regular expressions, check out https://www.freecodecamp.org/news/practical-regex-guide-with-real-life-examples).
 
-Should you need to learn a bit (or a lot) about regular expressions, you can for instance have a look at https://www.freecodecamp.org/news/practical-regex-guide-with-real-life-examples/.
+The crawler can use a list of regular expression, but for now Zimit only supports one value for `include` and one value for `exclude`.
 
-The crawler is capable to use a list of regular expression, but for now Zimit supports only one value for include and one value for exclude.
-
-Every time the crawler finds a new page URL (not assets, see below for details) to explore, it checks:
+Every time the crawler finds a new page URL (not assets, see below for details) to crawl it performs the following checks:
 - is the URL matching at least one `include` regular expression?
-  - if no, the page is not considered for later exploration
+  - if no, the page is not considered for later exploration;
   - if yes, is the URL matching at least one `exclude` regular expression?
-    - if no, the page is added to the processing queue
-    - if yes, the page is not considered for later exploration
+    - if no, the page is added to the processing queue;
+    - if yes, the page is not considered for later crawling.
 
 ### The `--scopeType`
 
-The scope is a simplification to avoid writing regular expression for situation regularly encountered. It is in fact transformed into an `--include` regular expression by the crawler.
+Scope is a simplification to avoid writing regular expressions for situation that is encountered on a regular basis. It is, in fact, transformed into an `--include` regular expression by the crawler.
 
-### The default
+### Default setting: prefix
 
-If you do not specify any `--scope`, `--include` and `--exclude` regular expressions, then Zimit default is to use a `prefix` scope.
+If you do not specify any `--scope`, `--include` or `--exclude` regular expression, then Zimit defaults to using a `prefix` scope.
 
-### Is it possible to use a `--scope` and `--include` / `--exclude`?
+### Is it possible to use a `--scope` at the same time as `--include` / `--exclude`?
 
-The scope is just a simplification to avoid user to have to write a regular expression. It is transformed into an `--include` regular expression. In the end, the crawler uses only `include` and `exclude` regular expression. Since the crawler supports an unlimited number of `--include` and `exclude` expression, it is possible to use both the `scope`, `include` and `exclude` parameters
+The scope is just a simplification to spare users from having to write regular expressions. It is transformed into an `--include` regular expression by zimit itself as the crawler only uses `include` and `exclude` regular expressions. Since the crawler can support an unlimited number of `--include` and `exclude` expressions, it is possible to simultaneously use the `scope`, `include` and `exclude` parameters.
 
-## I have many assets hosted in external websites, must I adapt the exploration criteria?
+## I have many assets hosted on external websites, do I adapt the exploration criteria?
 
-You probably should not adapt the exploration criteria for images and other assets hosted on external websites / domain names. Recall that the exploration criteria only specify which links / pages have to be explored. Once a page is explored, every assets needed for its display are automatically loaded, no matter where they are located on the Internet.
+You probably should not adapt the exploration criteria for images and other assets hosted on external websites / domain names. Remember that the exploration criterion only specifies which links or pages have to be visited. Once a page has been crawled, every asset needed for its display are automatically loaded, no matter where they are located.
 
-The only exception is assets which are not displayed (and hence loaded) on the page, but only linked to. For instance links to PDF are usually not considered as a page resource and hence not loaded, you have to configure the crawler to explore them one by one.
+The only exception is assets which are not displayed (and hence loaded) on the page, but only linked to. For instance links to PDF are usually not considered as a page resource and hence not loaded. You will have to configure the crawler to explore them one by one.
 
-For the technical minds, a basic rule (a bit simplified, but mostly correct) is that every assets located in a `src` attribute will be automatically fetched while assets located in a `href` attribute have to be explored and hence added to the exploration criteria.
+A basic rule of thumb (a bit simplified, but mostly correct) is that every asset located in a `src` attribute will be automatically fetched while assets located in a `href` attribute have to be explored and hence added to the exploration criteria.
