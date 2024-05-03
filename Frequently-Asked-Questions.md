@@ -72,3 +72,22 @@ You probably should not adapt the exploration criteria for images and other asse
 The only exception is assets which are not displayed (and hence loaded) on the page, but only linked to. For instance links to PDF are usually not considered as a page resource and hence not loaded. You will have to configure the crawler to explore them one by one.
 
 A basic rule of thumb (a bit simplified, but mostly correct) is that every asset located in a `src` attribute will be automatically fetched while assets located in a `href` attribute have to be explored and hence added to the exploration criteria.
+
+## How may I hide some non-working functionality ?
+
+It is quite common to have some stuff non-working inside the ZIM because they rely on an external service. Typically search functions are usually not working because they have to call an online service which for sure cannot be crawled and pushed inside a ZIM. You may want to consider to hide such input zones and stuff like that.
+
+This is possible through the use of a custom CSS style sheet which will be added as an override to every HTML pages. The CSS selectors of this file must hence be specific enough to modify only what you intend to modify. Usually the modification simply consists in adding `display:none;` for every block which has to be hidden.
+
+The custom style sheet can then be passed to `zimit` / `warc2zim` with the `--custom-css` CLI flag, either as a path to a local file (present on the machine running the scraper) or a URL to an online location.
+
+Sample CSS stylesheet:
+
+```
+div.searchbox {
+    display: none;
+}
+div.flag {
+    display: none;
+}
+```
