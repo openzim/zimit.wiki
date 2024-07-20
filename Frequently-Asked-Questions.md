@@ -92,5 +92,6 @@ div.flag {
 }
 ```
 
-What is the best solution to create a custom Cascading Style Sheets (CSS)?
+## What is the best solution to create a custom Cascading Style Sheets (CSS)?
+
 Use a dedicated Web browser extension like [Stylus](https://addons.mozilla.org/en-US/firefox/addon/styl-us/) to customise live the CSS and one it works like expected, then save it locally.
