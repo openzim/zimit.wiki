@@ -108,4 +108,5 @@ This is a very broad error meaning the URL you entered as "entrypoint" for the c
 - website is running on a private network and the machine running zimit has no access to it => change to another machine which has access to the website
 - website is protected by user/password => you need to create a login profile with credentials stored within
 - website is protected by a WAF / DDoS / ... (Cloudflare, ...) => if you can, disable protection for the IP of machine running zimit
+- very slow server => consider configuring delays to bigger values (even if they are already quite significant by default)
 - temporary DNS issue or webservice issue => retry later
