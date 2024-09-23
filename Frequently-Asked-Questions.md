@@ -110,3 +110,19 @@ This is a very broad error meaning the URL you entered as "entrypoint" for the c
 - website is protected by a WAF / DDoS / ... (Cloudflare, ...) => if you can, disable protection for the IP of machine running zimit
 - very slow server => consider configuring delays to bigger values (even if they are already quite significant by default)
 - temporary DNS issue or webservice issue => retry later
+
+## Error `LookupError: unknown encoding: xxxx`
+
+This error happens when the website uses in its HTML files an encoding which is not known by Python.
+
+This encoding is detected either in content headers for HTML documents or in HTTP header `Content-Type`.
+
+If you can't fix the website (which is recommend for compliance with HTML standards, Python knows mostly all standard encodings), you might want to use advanced switches of the scraper (best ones depends on where the website has an issue):
+- `Charsets to try` / `--charsets-to-try`
+- `Ignore Content Header Charsets` / `--ignore-content-header-charsets`
+- `Length of content header` / `--content-header-bytes-length`
+- `Ignore HTTP Header Charsets` / `--ignore-http-header-charsets`
+
+
+For instance, we regularly encounter `unicode` encodings, which means very little. Usually it is UTF-8 which is used, but we never knows. 
+
