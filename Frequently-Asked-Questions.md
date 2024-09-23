@@ -95,3 +95,17 @@ div.flag {
 ## What is the best solution to create a custom Cascading Style Sheets (CSS)?
 
 Use a dedicated Web browser extension like [Stylus](https://addons.mozilla.org/en-US/firefox/addon/styl-us/) to customise live the CSS and one it works like expected, then save it locally.
+
+## Videos are not playing
+
+If your video is not hosted on Youtube, this is a known limitation of the scraper. 
+
+If your video is hosted on Youtude and displays "Sign in to confirm you’re not a bot. This helps protect our community", this means the machine you ran zimit on has been blocked by Youtube, see https://github.com/openzim/zimit/issues/397
+
+## The ZIM is not created and logs says "Seed Page Load Error"
+
+This is a very broad error meaning the URL you entered as "entrypoint" for the crawler process failed to load. Please double check the URL for any typo. If URL is correct, there could be many reasons:
+- website is running on a private network and the machine running zimit has no access to it => change to another machine which has access to the website
+- website is protected by user/password => you need to create a login profile with credentials stored within
+- website is protected by a WAF / DDoS / ... (Cloudflare, ...) => if you can, disable protection for the IP of machine running zimit
+- temporary DNS issue or webservice issue => retry later
