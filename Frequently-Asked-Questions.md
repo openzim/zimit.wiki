@@ -126,3 +126,12 @@ If you can't fix the website (which is recommend for compliance with HTML standa
 
 For instance, we regularly encounter `unicode` encodings, which means very little. Usually it is UTF-8 which is used, but we never knows. 
 
+## Some links are not pointing inside the ZIM but to the online website
+
+There could be many reasons why a link is pointing to the online website, but basically the problem is that the corresponding page is not inside the ZIM so the scraper kept original URL so that those with internet connection or with the capability to transfer the link to an online machine can still see what is there.
+
+To diagnose the issue, first of all, you should check if the link pointing to the online website is supposed to be inside the ZIM. Quite often, it is possible to have misconfigured the scope (scopeType, include, exclude settings) and the crawler just supposed this page does not have to be captured.
+
+If the link is supposed to be there, you can try to look at the logs to check that browsertrix crawler properly captured the linked page without error, and that there is not specific error about this linked page in warc2zim. For this, just search for the linked page URL without scheme in the logs (e.g. if linked page is `https://www.acme.com/folder/page.html`, search for `www.acme.com/folder/page.html`).
+
+If you find that there is no specific error on this page in the log, then you might want to run again a much smaller crawl with just the specific page where you encounter a problem. The typical configuration to be fool proof consist in using `--url <url_of_current_page> --depth 1 --extraHops 1` which basically says "create a ZIM of this page and all pages found in a link on this page". `<url_of_current_page` is the URL of the page where you're observing that some links are missing. Then check again the ZIM and the logs. Should the problem persist, open an issue with the command you just ran, details about the link which is not working and the logs of the command you just ran. If the problem is solved, then it could be a configuration issue on your initial crawl, a temporary issue on upstream server, a temporary ban of your worker IP, or many other things.
