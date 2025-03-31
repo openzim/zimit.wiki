@@ -141,3 +141,22 @@ If you find that there is no specific error on this page in the log, then you mi
 We strongly recommend to avoid using Zimit for a Mediawiki. The problem is that Zimit will explore all links of the Mediawiki, meaning in addition to content all versions of the pages, the diffs, ... This means way too many links to explore. You might give it a try with exclude setting configured to something like `&action=|title=Especial|oldid=` (translate `Especial` to your mediawiki lang, here it was for a Spanish one), but note that it will mean many external links in the ZIM, not the best UI.
 
 We strongly recommend to prefer using [mwoffliner](https://github.com/openzim/mwoffliner/) scraper, which is dedicated to Mediawikis. Of course it comes with its own share of [requirements](https://github.com/openzim/mwoffliner/wiki/Frequently-Asked-Questions#can-all-mediawiki-instances-be-scraped), but the result is going to much much smoother.
+
+## Can I resume an interrupted crawl
+
+If the crawl gets interrupted for some reason, you can continue it thanks to the --config parameter:
+
+```
+--config /output/.tmpepote1zz/collections/crawl-20241230160228145/crawls/crawl-20250103231203-38add4c941ee.yaml
+```
+
+Here we run the same docker command, but include the crawl file from the previous run. I passed it in and the crawl could simply continue.
+
+```
+docker run --rm -v /srv/zimit:/output ghcr.io/openzim/zimit zimit --name="xxx" --title="xxx" --url=xxx
+--config /output/.tmpepote1zz/collections/crawl-20241230160228145/crawls/crawl-20250103231203-38add4c941ee.yaml
+```
+
+## How to convert warc files into ZIM
+
+The conversion is done with our [warc2zim](https://github.com/openzim/warc2zim/) tool, just can run this as a standalone tool with dedicated Docker image, it will convert warc files to ZIM files just like zimit would have.
