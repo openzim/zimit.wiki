@@ -150,10 +150,13 @@ If the crawl gets interrupted for some reason, you can continue it thanks to the
 --config /output/.tmpepote1zz/collections/crawl-20241230160228145/crawls/crawl-20250103231203-38add4c941ee.yaml
 ```
 
+Note that `.tmpepote1zz` will be hidden on most filesystem, is a random folder, and well be kept only if `--keep` is passed
+ to original zimit invocation.
+
 Here we run the same docker command, but include the crawl file from the previous run. I passed it in and the crawl could simply continue.
 
 ```
-docker run --rm -v /srv/zimit:/output ghcr.io/openzim/zimit zimit --name="xxx" --title="xxx" --url=xxx
+docker run --rm -v /srv/zimit:/output ghcr.io/openzim/zimit zimit --name="xxx" --title="xxx" --url=xxx --keep
 --config /output/.tmpepote1zz/collections/crawl-20241230160228145/crawls/crawl-20250103231203-38add4c941ee.yaml
 ```
 
