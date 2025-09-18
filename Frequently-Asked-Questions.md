@@ -122,6 +122,7 @@ If you can't fix the website (which is recommend for compliance with HTML standa
 - `Ignore Content Header Charsets` / `--ignore-content-header-charsets`
 - `Length of content header` / `--content-header-bytes-length`
 - `Ignore HTTP Header Charsets` / `--ignore-http-header-charsets`
+- `Alias encoding` / `--encoding-aliases` (remap encoding from HTML document or HTTP header to a different name known by Python)
 
 
 For instance, we regularly encounter `unicode` encodings, which means very little. Usually it is UTF-8 which is used, but we never knows. 
